@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google tag (GTM-P6SFV6WM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P6SFV6WM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows — SentryRadar AI 논문</title>
@@ -9,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -28,15 +36,15 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="https://sentryradar.github.io/">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>SentryRadar</span>
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="30" height="30" />
+        <span>SENTRYRADAR</span>
       </a>
       <div class="nav-group">
         <nav aria-label="주요 메뉴">
           <ul class="nav-links">
             <li><a href="https://sentryradar.github.io/">홈</a></li>
-            <li><a href="../index.html" aria-current="page">AI 논문</a></li>
             <li><a href="https://sentryradar.github.io/macro/">거시경제</a></li>
+            <li><a href="../index.html" aria-current="page">AI 논문</a></li>
             <li><a href="https://sentryradar.github.io/about.html">운영 원칙</a></li>
           </ul>
         </nav>
@@ -49,9 +57,15 @@
           </span>
           <span class="theme-switch__thumb" aria-hidden="true"></span>
         </button>
-      </div>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="메뉴 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>      </div>
     </div>
-  </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="모바일 메뉴">
+      <a href="https://sentryradar.github.io/macro/">거시경제</a>
+      <a href="../index.html" aria-current="page">AI 논문</a>
+      <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
+    </nav>  </header>
 
   <main>
     <article class="container container--article">
@@ -61,8 +75,9 @@
         <span>에이전트 · 메모리</span>
       </div>
 
-      <div style="margin-bottom: 0.55rem;">
-        <span class="badge badge--ai">에이전트 · 메모리</span>
+      <div class="post-badges">
+        <span class="badge badge--ai">에이전트</span>
+        <span class="badge badge--ai">메모리</span>
       </div>
 
       <h1>More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</h1>
@@ -180,19 +195,19 @@
         <h2>핵심 장점 및 한계점</h2>
         <div class="eval-grid">
           <div class="eval-card eval-card--pros">
-            <h3>핵심 장점 (3줄)</h3>
+            <h3>핵심 장점</h3>
             <ul>
-            <li>학습 제로·초경량 프로토콜: 모델 수정 없이 8바이트 해시 교환만으로 텍스트와 잠재 KV 릴레이 양쪽에 즉시 결합돼.</li>
-            <li>정확도·비용 동시 압도: HiddenBench 4개 모델 모두 최고 정확도를 달성하면서 토큰 비용은 Default보다 적어.</li>
-            <li>강건한 스케일링 안정성: 에이전트가 17명까지 늘어도 Echo를 차단해 정확도가 91% 이상으로 일정하게 유지돼.</li>
+            <li>학습 제로·초경량 프로토콜: 모델 수정 없이 8바이트 해시 교환만으로 텍스트와 잠재 KV 릴레이 양쪽에 즉시 결합됩니다.</li>
+            <li>정확도·비용 동시 우위: HiddenBench 4개 모델 모두에서 최고 정확도를 달성하면서 토큰 비용은 Default보다 적습니다.</li>
+            <li>강건한 스케일링 안정성: 에이전트가 17명까지 늘어나도 Echo를 차단해 정확도가 91% 이상으로 일정하게 유지됩니다.</li>
             </ul>
           </div>
           <div class="eval-card eval-card--limits">
-            <h3>한계 및 주의점 (3줄)</h3>
+            <h3>한계 및 주의점</h3>
             <ul>
-            <li>표현 변형 시 해시 불일치: 문구가 패러프레이즈되면 해시가 달라져 45단어 보유 목록 방식으로 우회해야 해.</li>
-            <li>단위 분해 및 정직성 가정: 정보를 개별 단위로 쪼갤 수 있고 모든 에이전트가 정직하게 보고한다는 전제에 의존해.</li>
-            <li>평가 범위 제약: 영어 기반 의사결정 및 인위적 Hidden-Profile 태스크 위주라 비정형 협업 검증이 더 필요해.</li>
+            <li>표현 변형 시 해시 불일치: 문구가 패러프레이즈되면 해시가 달라져 45단어 보유 목록 방식으로 우회해야 합니다.</li>
+            <li>단위 분해 및 정직성 가정: 정보를 개별 단위로 쪼갤 수 있고 모든 에이전트가 정직하게 보고한다는 전제에 의존합니다.</li>
+            <li>평가 범위 제약: 영어 기반 의사결정 및 인위적 Hidden-Profile 태스크 위주라 비정형 협업 검증이 더 필요합니다.</li>
             </ul>
           </div>
         </div>
@@ -219,10 +234,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 SentryRadar &middot; 1차 출처 기반 아카이브</span>
+      <span>&copy; 2026 SENTRYRADAR</span>
       <div class="footer-links">
-        <a href="https://sentryradar.github.io/">홈</a>
-        <a href="https://sentryradar.github.io/macro/">거시경제</a>
         <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
         <a href="https://sentryradar.github.io/privacy.html">개인정보처리방침</a>
       </div>

@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google tag (GTM-P6SFV6WM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P6SFV6WM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dual Stream Visual Perception for High-Frame-Rate Video Understanding — SentryRadar AI 논문</title>
@@ -9,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -28,15 +36,15 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="https://sentryradar.github.io/">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>SentryRadar</span>
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="30" height="30" />
+        <span>SENTRYRADAR</span>
       </a>
       <div class="nav-group">
         <nav aria-label="주요 메뉴">
           <ul class="nav-links">
             <li><a href="https://sentryradar.github.io/">홈</a></li>
-            <li><a href="../index.html" aria-current="page">AI 논문</a></li>
             <li><a href="https://sentryradar.github.io/macro/">거시경제</a></li>
+            <li><a href="../index.html" aria-current="page">AI 논문</a></li>
             <li><a href="https://sentryradar.github.io/about.html">운영 원칙</a></li>
           </ul>
         </nav>
@@ -49,9 +57,15 @@
           </span>
           <span class="theme-switch__thumb" aria-hidden="true"></span>
         </button>
-      </div>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="메뉴 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>      </div>
     </div>
-  </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="모바일 메뉴">
+      <a href="https://sentryradar.github.io/macro/">거시경제</a>
+      <a href="../index.html" aria-current="page">AI 논문</a>
+      <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
+    </nav>  </header>
 
   <main>
     <article class="container container--article">
@@ -61,8 +75,9 @@
         <span>멀티모달 · 비전</span>
       </div>
 
-      <div style="margin-bottom: 0.55rem;">
-        <span class="badge badge--ai">멀티모달 · 비전</span>
+      <div class="post-badges">
+        <span class="badge badge--ai">멀티모달</span>
+        <span class="badge badge--ai">비전</span>
       </div>
 
       <h1>Dual Stream Visual Perception for High-Frame-Rate Video Understanding</h1>
@@ -159,19 +174,19 @@
         <h2>핵심 장점 및 한계점</h2>
         <div class="eval-grid">
           <div class="eval-card eval-card--pros">
-            <h3>핵심 장점 (3줄)</h3>
+            <h3>핵심 장점</h3>
             <ul>
-            <li>의미·동역학 트레이드오프 해소: 저프레임 의미 인코더와 고프레임 모션·립 인코더를 분리 결합해 일반 이해와 초미세 시간 포착을 동시에 잡았어.</li>
-            <li>시간축 교차 배열(Interleaving): 두 스트림을 시간 순으로 끼워 넣어 LLM이 시점별 의미와 미세 움직임을 자연스럽게 정렬해.</li>
-            <li>태스크 간 상호 강화: Video-MME, FineGym, LRS2 세 도메인이 서로의 성능을 끌어올리는 인간 시각계형 분업이 입증됐어.</li>
+            <li>의미·동역학 트레이드오프 해소: 저프레임 의미 인코더와 고프레임 모션·립 인코더를 분리 결합해 일반 이해와 초미세 시간 포착을 동시에 달성했습니다.</li>
+            <li>시간축 교차 배열(Interleaving): 두 스트림을 시간 순으로 끼워 넣어 LLM이 시점별 의미와 미세 움직임을 자연스럽게 정렬합니다.</li>
+            <li>태스크 간 상호 강화: Video-MME, FineGym, LRS2 세 도메인이 서로의 성능을 끌어올리는 인간 시각계형 분업이 입증되었습니다.</li>
             </ul>
           </div>
           <div class="eval-card eval-card--limits">
-            <h3>한계 및 주의점 (3줄)</h3>
+            <h3>한계 및 주의점</h3>
             <ul>
-            <li>다중 인코더·고프레임률 연산 부담: Ventral·Motion·Lip 세 인코더를 함께 돌리고 조밀한 프레임을 처리해 지연과 토큰 수가 늘어날 수 있어.</li>
-            <li>도메인 특화 인코더 의존성: Lip 인코더 같은 전용 모듈을 써서 다른 미세 모션 도메인으로 확장할 땐 추가 어댑팅이 필요해.</li>
-            <li>공개 코드 및 초장시간 검증 부재: 아직 공개 코드·가중치가 없고, 수십 분 이상 연속 스트리밍 환경에서의 메모리 병목 검증은 제한적이야.</li>
+            <li>다중 인코더·고프레임률 연산 부담: Ventral·Motion·Lip 세 인코더를 함께 돌리고 조밀한 프레임을 처리해 지연과 토큰 수가 늘어날 수 있습니다.</li>
+            <li>도메인 특화 인코더 의존성: Lip 인코더 같은 전용 모듈을 사용해 다른 미세 모션 도메인으로 확장할 때는 추가 어댑팅이 필요합니다.</li>
+            <li>공개 코드 및 초장시간 검증 부재: 아직 공개 코드·가중치가 없으며, 수십 분 이상 연속 스트리밍 환경에서의 메모리 병목 검증은 제한적입니다.</li>
             </ul>
           </div>
         </div>
@@ -198,10 +213,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 SentryRadar &middot; 1차 출처 기반 아카이브</span>
+      <span>&copy; 2026 SENTRYRADAR</span>
       <div class="footer-links">
-        <a href="https://sentryradar.github.io/">홈</a>
-        <a href="https://sentryradar.github.io/macro/">거시경제</a>
         <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
         <a href="https://sentryradar.github.io/privacy.html">개인정보처리방침</a>
       </div>
