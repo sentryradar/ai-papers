@@ -18,7 +18,7 @@
 
 1. `posts/` 안의 기존 HTML 파일을 복사해 `posts/YYYYMMDD-slug.html`로 저장합니다.
 2. 제목, 한 줄 요약, `arXiv` 링크, 본문 요약, 원문 기반 **핵심 장점 / 한계 및 주의점** 카드를 채웁니다.
-3. `index.html`의 `PAPERS` 배열 맨 위에 항목 객체를 추가하고 `sentryradar.github.io/sitemap.xml`에 URL을 등록합니다.
+3. `index.html`의 `PAPERS` 배열 맨 위에 `tags: ["LLM", "추론"]` (최대 2개 태그 권장) 형식으로 항목 객체를 추가하고 `sentryradar.github.io/sitemap.xml`에 URL을 등록합니다.
 
 ## Google AdSense 설정
 

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>
     (function(){
@@ -24,8 +25,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="https://sentryradar.github.io/">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>SentryRadar</span>
+        <img class="brand-mark" src="assets/favicon.png" alt="" width="28" height="28" />
+        <span>센트리레이더</span>
       </a>
       <div class="nav-group">
         <nav aria-label="주요 메뉴">
@@ -62,11 +63,16 @@
       <div class="filter-bar" role="region" aria-label="논문 필터">
         <div class="filter-pills" id="category-filters">
           <button class="pill is-active" type="button" data-filter="전체">전체</button>
-          <button class="pill" type="button" data-filter="LLM · 추론">LLM · 추론</button>
-          <button class="pill" type="button" data-filter="에이전트 · 메모리">에이전트 · 메모리</button>
-          <button class="pill" type="button" data-filter="멀티모달 · 비전">멀티모달 · 비전</button>
-          <button class="pill" type="button" data-filter="로보틱스 · 월드모델">로보틱스 · 월드모델</button>
-          <button class="pill" type="button" data-filter="효율 · 아키텍처">효율 · 아키텍처</button>
+          <button class="pill" type="button" data-filter="LLM">LLM</button>
+          <button class="pill" type="button" data-filter="추론">추론</button>
+          <button class="pill" type="button" data-filter="에이전트">에이전트</button>
+          <button class="pill" type="button" data-filter="메모리">메모리</button>
+          <button class="pill" type="button" data-filter="멀티모달">멀티모달</button>
+          <button class="pill" type="button" data-filter="비전">비전</button>
+          <button class="pill" type="button" data-filter="로보틱스">로보틱스</button>
+          <button class="pill" type="button" data-filter="월드모델">월드모델</button>
+          <button class="pill" type="button" data-filter="효율">효율</button>
+          <button class="pill" type="button" data-filter="아키텍처">아키텍처</button>
         </div>
         <input class="search-input" id="paper-search" type="search" placeholder="제목, 키워드, arXiv ID 검색…" aria-label="논문 검색" />
       </div>
@@ -91,10 +97,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 SentryRadar &middot; AI 논문 아카이브</span>
+      <span>&copy; 2026 센트리레이더 &middot; AI 논문 아카이브</span>
       <div class="footer-links">
         <a href="https://sentryradar.github.io/">홈</a>
-        <a href="https://sentryradar.github.io/macro/">거시경제</a>
         <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
         <a href="https://sentryradar.github.io/privacy.html">개인정보처리방침</a>
       </div>
@@ -104,6 +109,7 @@
   <script src="assets/theme.js"></script>
   <script>
     // 새 논문은 배열 맨 위에 추가하세요 (최신순).
+    const MAX_TAGS = 2;
     const PAPERS = [
   {
     "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
@@ -111,7 +117,7 @@
     "url": "posts/20261217-agentecho.html",
     "date": "2026-12-17",
     "arxivId": "2612.24280",
-    "category": "에이전트 · 메모리",
+    "tags": ["에이전트", "메모리"],
     "excerpt": "LLM 멀티 에이전트에서 에이전트 수를 늘리면 공유된 상식만 메아리처럼 반복돼 한 명이 쥔 정답 단서가 묻히는 '숨겨진 프로필 함정'을 분석하고, 단 8바이트 해시 브로드캐스트로 이를 해결합니다."
   },
   {
@@ -120,7 +126,7 @@
     "url": "posts/20261217-dualstreamvideo.html",
     "date": "2026-12-17",
     "arxivId": "2612.21727",
-    "category": "멀티모달 · 비전",
+    "tags": ["멀티모달", "비전"],
     "excerpt": "인간 시각 피질의 복측(의미)·배측(움직임) 이중 경로를 모방해 저프레임 의미 스트림과 고프레임 모션·립 스트림을 시간축에 교차 배치한 Video-LLM 설계를 제안합니다."
   },
   {
@@ -129,15 +135,16 @@
     "url": "posts/20261217-flex.html",
     "date": "2026-12-17",
     "arxivId": "2612.21487",
-    "category": "LLM · 추론",
+    "tags": ["LLM", "추론"],
     "excerpt": "독립 샘플링의 다양성과 실패 회피를 동시에 잡기 위해 실패 컨텍스트의 토큰 로짓 차이를 외삽하는 학습 없는 대조 디코딩 FLEx를 제안합니다."
   }
 ];
-    let activeCategory = "전체";
+    let selectedTags = [];
 
     const listEl = document.getElementById("paper-list");
     const searchEl = document.getElementById("paper-search");
     const countEl = document.getElementById("result-count");
+    const filterButtons = Array.from(document.querySelectorAll("#category-filters .pill"));
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, function (c) {
@@ -145,15 +152,51 @@
       });
     }
 
+    function getPaperTags(item) {
+      if (Array.isArray(item.tags)) return item.tags;
+      if (typeof item.category === "string") {
+        return item.category.split("·").map(function (s) { return s.trim(); }).filter(Boolean);
+      }
+      return [];
+    }
+
+    function syncFilterButtons() {
+      const atLimit = selectedTags.length >= MAX_TAGS;
+      filterButtons.forEach(function (btn) {
+        const tag = btn.getAttribute("data-filter");
+        if (tag === "전체") {
+          const isAll = selectedTags.length === 0;
+          btn.classList.toggle("is-active", isAll);
+          btn.setAttribute("aria-pressed", isAll ? "true" : "false");
+          btn.disabled = false;
+          btn.classList.remove("is-disabled");
+          return;
+        }
+        const isSelected = selectedTags.includes(tag);
+        const shouldDisable = atLimit && !isSelected;
+        btn.classList.toggle("is-active", isSelected);
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        btn.disabled = shouldDisable;
+        btn.classList.toggle("is-disabled", shouldDisable);
+      });
+    }
+
     function renderPapers() {
       const query = searchEl.value.trim().toLowerCase();
       const filtered = PAPERS.filter(function (item) {
-        const matchCat = activeCategory === "전체" || item.category === activeCategory;
-        const haystack = (item.title + " " + item.subtitle + " " + item.arxivId + " " + item.category + " " + item.excerpt).toLowerCase();
-        return matchCat && (!query || haystack.includes(query));
+        const itemTags = getPaperTags(item);
+        const matchTags = !selectedTags.length || selectedTags.every(function (t) {
+          return itemTags.includes(t);
+        });
+        const haystack = (item.title + " " + item.subtitle + " " + item.arxivId + " " + itemTags.join(" ") + " " + item.excerpt).toLowerCase();
+        return matchTags && (!query || haystack.includes(query));
       });
 
-      countEl.textContent = "총 " + filtered.length + "편";
+      if (selectedTags.length) {
+        countEl.textContent = "총 " + filtered.length + "편 · 선택 태그: " + selectedTags.join(", ") + " (" + selectedTags.length + "/" + MAX_TAGS + ")";
+      } else {
+        countEl.textContent = "총 " + filtered.length + "편 (태그 최대 " + MAX_TAGS + "개 선택 가능)";
+      }
 
       if (!filtered.length) {
         listEl.innerHTML = '<div class="empty-state">조건에 맞는 논문이 없습니다.</div>';
@@ -161,10 +204,13 @@
       }
 
       listEl.innerHTML = filtered.map(function (item) {
+        const tagBadges = getPaperTags(item).map(function (t) {
+          return '<span class="badge badge--ai">' + escapeHtml(t) + '</span>';
+        }).join(" ");
         return (
           '<article class="entry-card">' +
             '<div class="entry-top">' +
-              '<span class="badge badge--ai">' + escapeHtml(item.category) + '</span>' +
+              tagBadges +
               '<span class="badge mono">arXiv:' + escapeHtml(item.arxivId) + '</span>' +
               '<span class="entry-date">' + escapeHtml(item.date) + '</span>' +
             '</div>' +
@@ -175,18 +221,23 @@
       }).join("");
     }
 
-    document.querySelectorAll("#category-filters .pill").forEach(function (btn) {
+    filterButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.querySelectorAll("#category-filters .pill").forEach(function (b) {
-          b.classList.remove("is-active");
-        });
-        btn.classList.add("is-active");
-        activeCategory = btn.getAttribute("data-filter");
+        const tag = btn.getAttribute("data-filter");
+        if (tag === "전체") {
+          selectedTags = [];
+        } else if (selectedTags.includes(tag)) {
+          selectedTags = selectedTags.filter(function (t) { return t !== tag; });
+        } else if (selectedTags.length < MAX_TAGS) {
+          selectedTags = selectedTags.concat(tag);
+        }
+        syncFilterButtons();
         renderPapers();
       });
     });
 
     searchEl.addEventListener("input", renderPapers);
+    syncFilterButtons();
     renderPapers();
   </script>
 </body>
