@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>
     (function(){
@@ -32,8 +32,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="https://sentryradar.github.io/">
-        <img class="brand-mark" src="assets/favicon.png" alt="" width="28" height="28" />
-        <span>센트리레이더</span>
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="30" height="30" />
+        <span>SENTRYRADAR</span>
       </a>
       <div class="nav-group">
         <nav aria-label="주요 메뉴">
@@ -53,9 +53,16 @@
           </span>
           <span class="theme-switch__thumb" aria-hidden="true"></span>
         </button>
-      </div>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="메뉴 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>      </div>
     </div>
-  </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="모바일 메뉴">
+      <a href="https://sentryradar.github.io/">홈</a>
+      <a href="index.html" aria-current="page">AI 논문</a>
+      <a href="https://sentryradar.github.io/macro/">거시경제</a>
+      <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
+    </nav>  </header>
 
   <main>
     <div class="container">
@@ -68,23 +75,17 @@
       </p>
 
       <div class="filter-bar" role="region" aria-label="논문 필터">
-        <div class="filter-pills" id="category-filters">
-          <button class="pill is-active" type="button" data-filter="전체">전체</button>
-          <button class="pill" type="button" data-filter="LLM">LLM</button>
-          <button class="pill" type="button" data-filter="추론">추론</button>
-          <button class="pill" type="button" data-filter="에이전트">에이전트</button>
-          <button class="pill" type="button" data-filter="메모리">메모리</button>
-          <button class="pill" type="button" data-filter="멀티모달">멀티모달</button>
-          <button class="pill" type="button" data-filter="비전">비전</button>
-          <button class="pill" type="button" data-filter="로보틱스">로보틱스</button>
-          <button class="pill" type="button" data-filter="월드모델">월드모델</button>
-          <button class="pill" type="button" data-filter="효율">효율</button>
-          <button class="pill" type="button" data-filter="아키텍처">아키텍처</button>
+        <div class="filter-head">
+          <span class="filter-label">태그 필터</span>
+          <span class="filter-hint" id="tag-hint">최대 2개까지 선택 가능</span>
         </div>
-        <input class="search-input" id="paper-search" type="search" placeholder="제목, 키워드, arXiv ID 검색…" aria-label="논문 검색" />
+        <div class="filter-pills" id="category-filters"></div>
       </div>
 
-      <p class="result-count" id="result-count"></p>
+      <div class="archive-toolbar">
+        <p class="result-count" id="result-count"></p>
+        <input class="search-input" id="paper-search" type="search" placeholder="제목, 키워드, arXiv ID 검색…" aria-label="논문 검색" />
+      </div>
       <div class="archive-grid" id="paper-list"></div>
 
       <!-- Google AdSense 슬롯 (목록 하단, 승인 후 .ad-slot 에 is-active 클래스 추가 및 아래 주석 해제) -->
@@ -104,7 +105,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 센트리레이더 &middot; AI 논문 아카이브</span>
+      <span>&copy; 2026 SENTRYRADAR &middot; AI 논문 아카이브</span>
       <div class="footer-links">
         <a href="https://sentryradar.github.io/">홈</a>
         <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
@@ -151,7 +152,9 @@
     const listEl = document.getElementById("paper-list");
     const searchEl = document.getElementById("paper-search");
     const countEl = document.getElementById("result-count");
-    const filterButtons = Array.from(document.querySelectorAll("#category-filters .pill"));
+    const filtersEl = document.getElementById("category-filters");
+    const hintEl = document.getElementById("tag-hint");
+    let filterButtons = [];
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, function (c) {
@@ -165,6 +168,39 @@
         return item.category.split("·").map(function (s) { return s.trim(); }).filter(Boolean);
       }
       return [];
+    }
+
+    function collectUniqueTags() {
+      const seen = new Set();
+      PAPERS.forEach(function (item) {
+        getPaperTags(item).forEach(function (tag) {
+          seen.add(tag);
+        });
+      });
+      return Array.from(seen);
+    }
+
+    function buildFilterButtons() {
+      const tags = ["전체"].concat(collectUniqueTags());
+      filtersEl.innerHTML = tags.map(function (tag, idx) {
+        const cls = idx === 0 ? "pill is-active" : "pill";
+        return '<button class="' + cls + '" type="button" data-filter="' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</button>';
+      }).join("");
+      filterButtons = Array.from(filtersEl.querySelectorAll(".pill"));
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tag = btn.getAttribute("data-filter");
+          if (tag === "전체") {
+            selectedTags = [];
+          } else if (selectedTags.includes(tag)) {
+            selectedTags = selectedTags.filter(function (t) { return t !== tag; });
+          } else if (selectedTags.length < MAX_TAGS) {
+            selectedTags = selectedTags.concat(tag);
+          }
+          syncFilterButtons();
+          renderPapers();
+        });
+      });
     }
 
     function syncFilterButtons() {
@@ -186,6 +222,11 @@
         btn.disabled = shouldDisable;
         btn.classList.toggle("is-disabled", shouldDisable);
       });
+      if (hintEl) {
+        hintEl.textContent = selectedTags.length
+          ? "선택: " + selectedTags.join(", ") + " (" + selectedTags.length + "/" + MAX_TAGS + " · 최대 " + MAX_TAGS + "개)"
+          : "최대 " + MAX_TAGS + "개까지 선택 가능";
+      }
     }
 
     function renderPapers() {
@@ -199,11 +240,7 @@
         return matchTags && (!query || haystack.includes(query));
       });
 
-      if (selectedTags.length) {
-        countEl.textContent = "총 " + filtered.length + "편 · 선택 태그: " + selectedTags.join(", ") + " (" + selectedTags.length + "/" + MAX_TAGS + ")";
-      } else {
-        countEl.textContent = "총 " + filtered.length + "편 (태그 최대 " + MAX_TAGS + "개 선택 가능)";
-      }
+      countEl.textContent = "총 " + filtered.length + "편";
 
       if (!filtered.length) {
         listEl.innerHTML = '<div class="empty-state">조건에 맞는 논문이 없습니다.</div>';
@@ -228,21 +265,7 @@
       }).join("");
     }
 
-    filterButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const tag = btn.getAttribute("data-filter");
-        if (tag === "전체") {
-          selectedTags = [];
-        } else if (selectedTags.includes(tag)) {
-          selectedTags = selectedTags.filter(function (t) { return t !== tag; });
-        } else if (selectedTags.length < MAX_TAGS) {
-          selectedTags = selectedTags.concat(tag);
-        }
-        syncFilterButtons();
-        renderPapers();
-      });
-    });
-
+    buildFilterButtons();
     searchEl.addEventListener("input", renderPapers);
     syncFilterButtons();
     renderPapers();

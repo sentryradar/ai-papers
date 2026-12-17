@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -36,8 +36,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="https://sentryradar.github.io/">
-        <img class="brand-mark" src="../assets/favicon.png" alt="" width="28" height="28" />
-        <span>센트리레이더</span>
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="30" height="30" />
+        <span>SENTRYRADAR</span>
       </a>
       <div class="nav-group">
         <nav aria-label="주요 메뉴">
@@ -57,9 +57,16 @@
           </span>
           <span class="theme-switch__thumb" aria-hidden="true"></span>
         </button>
-      </div>
+        <button class="mobile-menu-btn" type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="메뉴 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>      </div>
     </div>
-  </header>
+    <nav class="mobile-drawer" data-mobile-drawer aria-label="모바일 메뉴">
+      <a href="https://sentryradar.github.io/">홈</a>
+      <a href="../index.html" aria-current="page">AI 논문</a>
+      <a href="https://sentryradar.github.io/macro/">거시경제</a>
+      <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
+    </nav>  </header>
 
   <main>
     <article class="container container--article">
@@ -175,19 +182,19 @@
         <h2>핵심 장점 및 한계점</h2>
         <div class="eval-grid">
           <div class="eval-card eval-card--pros">
-            <h3>핵심 장점 (3줄)</h3>
+            <h3>핵심 장점</h3>
             <ul>
-            <li>완전한 Training-Free 결합: 가중치 재학습 없이 4B~235B 모델 전반에 바로 쓰며 vLLM 통합 코드까지 즉시 활용 가능해.</li>
-            <li>탐색 다양성과 실패 회피 양립: 순차 수정의 mode collapse를 피하면서 실패 신호를 역이용해 solve@8과 다양성을 함께 높여.</li>
-            <li>사후 학습 파이프라인 시너지: Rejection Sampling 궤적 품질을 끌어올려 후속 파인튜닝 정확도까지 직접 개선해.</li>
+            <li>완전한 Training-Free 결합: 가중치 재학습 없이 4B~235B 모델 전반에 바로 적용할 수 있으며 vLLM 통합 코드까지 즉시 활용할 수 있습니다.</li>
+            <li>탐색 다양성과 실패 회피 양립: 순차 수정의 mode collapse를 피하면서 실패 신호를 역이용해 solve@8과 다양성을 함께 높입니다.</li>
+            <li>사후 학습 파이프라인 시너지: Rejection Sampling 궤적 품질을 끌어올려 후속 파인튜닝 정확도까지 직접 개선합니다.</li>
             </ul>
           </div>
           <div class="eval-card eval-card--limits">
-            <h3>한계 및 주의점 (3줄)</h3>
+            <h3>한계 및 주의점</h3>
             <ul>
-            <li>이중 Forward 연산 비용: 매 토큰 스텝마다 $z_{\text{base}}$와 $z_{\text{fail}}$ 두 갈래 로짓을 계산해야 해 추론 오버헤드가 생겨.</li>
-            <li>컨텍스트 길이 병목: 유지 가능한 실패 시도 개수가 모델 컨텍스트 한계에 묶여 있어 효율적인 실패 압축 표현이 필요해.</li>
-            <li>외삽 계수 민감도: 외삽 계수 $\alpha$가 과하면 저확률 토큰으로 분포가 튈 위험이 있어 태스크별 적절한 조율이 요구돼.</li>
+            <li>이중 Forward 연산 비용: 매 토큰 스텝마다 $z_{\text{base}}$와 $z_{\text{fail}}$ 두 갈래 로짓을 계산해야 하므로 추론 오버헤드가 발생합니다.</li>
+            <li>컨텍스트 길이 병목: 유지 가능한 실패 시도 개수가 모델 컨텍스트 한계에 묶여 있어 효율적인 실패 압축 표현이 필요합니다.</li>
+            <li>외삽 계수 민감도: 외삽 계수 $\alpha$가 과하면 저확률 토큰으로 분포가 튈 위험이 있어 태스크별 적절한 조율이 요구됩니다.</li>
             </ul>
           </div>
         </div>
@@ -214,7 +221,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 센트리레이더 &middot; 1차 출처 기반 아카이브</span>
+      <span>&copy; 2026 SENTRYRADAR &middot; AI 논문 아카이브</span>
       <div class="footer-links">
         <a href="https://sentryradar.github.io/">홈</a>
         <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
