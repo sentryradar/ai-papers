@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows — SentryRadar AI 논문</title>
+  <meta name="description" content="LLM 멀티 에이전트에서 에이전트 수를 늘리면 공유된 상식만 메아리처럼 반복돼 한 명이 쥔 정답 단서가 묻히는 &#x27;숨겨진 프로필 함정&#x27;을 분석하고, 단 8바이트 해시 브로드캐스트로 이를 해결합니다." />
+  <link rel="canonical" href="https://sentryradar.github.io/ai-papers/posts/20261217-agentecho.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("sentryradar-theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://sentryradar.github.io/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>SentryRadar</span>
+      </a>
+      <div class="nav-group">
+        <nav aria-label="주요 메뉴">
+          <ul class="nav-links">
+            <li><a href="https://sentryradar.github.io/">홈</a></li>
+            <li><a href="../index.html" aria-current="page">AI 논문</a></li>
+            <li><a href="https://sentryradar.github.io/macro/">거시경제</a></li>
+            <li><a href="https://sentryradar.github.io/about.html">운영 원칙</a></li>
+          </ul>
+        </nav>
+        <button class="theme-switch" type="button" role="switch" aria-checked="false" data-theme-toggle aria-label="화면 테마 전환" title="다크 모드로 전환">
+          <span class="theme-switch__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path></svg>
+          </span>
+          <span class="theme-switch__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </span>
+          <span class="theme-switch__thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="container container--article">
+      <div class="breadcrumb">
+        <a href="https://sentryradar.github.io/">홈</a> /
+        <a href="../index.html">AI 논문</a> /
+        <span>에이전트 · 메모리</span>
+      </div>
+
+      <div style="margin-bottom: 0.55rem;">
+        <span class="badge badge--ai">에이전트 · 메모리</span>
+      </div>
+
+      <h1>More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</h1>
+      <p class="lead" style="margin-bottom: 0.85rem;">에이전트가 많아질수록 왜 한 명만 아는 결정적 단서를 놓칠까?</p>
+
+      <div class="article-meta">
+        <span><strong>arXiv:</strong> <a href="https://arxiv.org/abs/2612.24280" target="_blank" rel="noopener noreferrer">2612.24280</a></span>
+        <span><strong>저자:</strong> Enhao Huang, Nanjun Zhou, Yiming Li et al. (Zhejiang Univ., NTU, PolyU)</span>
+        <span><strong>정리일:</strong> 2026-12-17</span>
+      </div>
+
+      <div class="article-actions">
+        <a class="btn" href="https://arxiv.org/abs/2612.24280" target="_blank" rel="noopener noreferrer">arXiv 원문 &nearr;</a>
+        <a class="btn" href="https://arxiv.org/pdf/2612.24280" target="_blank" rel="noopener noreferrer">원문 PDF &nearr;</a>
+        <a class="btn" href="https://huggingface.co/papers/2612.24280" target="_blank" rel="noopener noreferrer">HuggingFace Papers &nearr;</a>
+        <a class="btn" href="https://github.com/EonHao/AgentEcho" target="_blank" rel="noopener noreferrer">GitHub 코드 &nearr;</a>
+      </div>
+
+      <div class="callout">
+        <p><strong>한눈에 보기:</strong> 여러 LLM 에이전트를 붙여 토론시키면 당연히 더 똑똑해질 것 같지만, 실제로는 다 같이 아는 흔한 정보만 반복(Echo)하다가 한 명만 아는 핵심 단서를 놓쳐 오답으로 쏠립니다. 이 논문은 각 에이전트가 자신이 가진 정보의 8바이트 해시 지문만 먼저 공유해 &#x27;누가 뭘 모르는지&#x27; 파악하는 초경량 Back-Channel 프로토콜로 정확도와 토큰 효율을 동시에 끌어올렸습니다.</p>
+      </div>
+
+      <section class="article-section">
+        <h2>1. 풀고자 하는 문제: 에이전트가 늘수록 오답이 커지는 역설</h2>
+        <p>
+          회의실에 10명이 모여 있다고 가정해 봅시다. 10명 모두 똑같이 알고 있는 얕은 정보는 누구나 쉽게 입에 올립니다. 반면 문제의 진짜 정답을 가르는 결정적인 사실 하나를 단 한 사람만 알고 있다면 어떨까요? 대화는 금세 모두가 아는 흔한 이야기들로 채워지고, 소수 의견은 목소리 크기에서 밀려 묻혀버립니다.
+        </p>
+        <p>
+          이 논문은 LLM 멀티 에이전트 시스템에서도 똑같은 <strong>숨겨진 프로필 함정(Hidden-Profile Trap)</strong>이 발생한다는 점을 짚어냅니다. 전체 에이전트가 오답인 상식 옵션을 지지하는 <em>공유 사실</em>을 모두 갖고 있고, 정답을 지지하는 <em>숨겨진 사실</em>은 오직 한 에이전트만 보유한 상황을 살펴봅니다.
+        </p>
+        <p>
+          단일 에이전트 수준에서 보면 Gemma 4 E4B는 숨겨진 사실을 공유 사실보다 더 자주 언급하려 했습니다. 하지만 에이전트 수가 늘어날수록 공유 사실이 반복 언급되는 횟수는 에이전트 수에 비례해 빠르게 불어납니다. 그 결과 특정 규모를 넘어서면 대화 전체가 흔한 정보의 메아리(Echo)로 덮이고, 결국 다수가 지지하는 오답이 승리합니다. 실제 측정에서 Gemma 4 E4B 기본 토론의 Echo 비율은 소규모 환경에서 이미 높아졌고, 에이전트가 늘어나자 급격히 치솟아 정확도가 크게 무너졌습니다.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>2. 핵심 아이디어: 8바이트 지문으로 "누가 뭘 모르는지" 먼저 묻기</h2>
+        <p>
+          기존 멀티 에이전트 협업 기법들은 대개 <strong>말하는 사람(송신자) 혼자</strong> 무엇을 보낼지 결정했습니다. 상대가 이미 알고 있는 내용인지 모른 채 길게 요약해 보내다 보니 토큰 비용만 불어나고 중복 정보는 걸러지지 않았습니다.
+        </p>
+        <p>
+          저자들은 발상을 뒤집어 <strong>Back-Channel(Reveal-Missing)</strong> 프로토콜을 제안합니다. 작동 방식은 놀라울 정도로 단순합니다.
+        </p>
+        <ul>
+          <li>각 수신자 에이전트가 자신이 보유한 사실마다 8바이트 길이의 SHA-256 해시 접두사를 만들어 브로드캐스트합니다.</li>
+          <li>송신자는 이 짧은 지문 목록을 확인해 <em>상대가 이미 갖고 있는 공유 사실은 건너뛰고</em>, 빠져 있는 고유 사실만 골라 전달합니다.</li>
+          <li>만약 같은 사실을 다른 표현으로 적어(패러프레이즈) 해시값이 달라지는 경우에는, 해시 대신 짧은 45단어 수준의 보유 사실 목록을 교환해 중복을 파악합니다.</li>
+        </ul>
+        <p>
+          모델 가중치를 건드리거나 새로 학습시킬 필요가 전혀 없다는 점도 실용적입니다. 일반 텍스트 대화 기반 멀티 에이전트뿐 아니라 잠재 표현을 넘기는 KV 릴레이 구조에도 그대로 얹을 수 있는 통신 규칙이기 때문입니다.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>3. 왜 중요한가: 정확도와 비용의 동시 개선</h2>
+        <p>
+          멀티 에이전트 시스템에서 흔히 겪는 고민은 "에이전트를 늘리면 토큰 비용은 몇 배로 뛰는데 성능은 그만큼 안 오른다"는 점입니다. Back-Channel은 중복 발화 자체를 원천 차단하기 때문에 <strong>정확도는 크게 높이면서 총 토큰 사용량은 기본 토론(Default)보다 오히려 줄이는</strong> 결과를 보여줍니다. 특히 규모를 17명까지 키워도 정확도 붕괴가 사라진다는 점은, 앞으로 에이전트 팀 규모를 확장하는 실무 설계에서 중요한 기준점이 됩니다.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>4. 주요 벤치마크 결과 (HiddenBench)</h2>
+        <p>
+          아래 표는 숨겨진 단서가 분산된 HiddenBench 평가(기본 토론 N=3, 4 기준)에서 네 가지 모델의 정확도(Acc)와 토큰 비용(Tok)을 비교한 결과입니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>방법론</th>
+                <th class="num">Ministral 3 3B</th>
+                <th class="num">Gemma 4 E4B</th>
+                <th class="num">GPT-6 Luna</th>
+                <th class="num">Qwen3.6-Plus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Default (기본 토론)</td>
+                <td class="num">33.5% / 38.0k</td>
+                <td class="num">30.0% / 26.7k</td>
+                <td class="num">34.7% / 34.6k</td>
+                <td class="num">20.7% / 72.6k</td>
+              </tr>
+              <tr>
+                <td>Reveal-All</td>
+                <td class="num">65.9% / 36.3k</td>
+                <td class="num">78.5% / 30.9k</td>
+                <td class="num">96.0% / 35.6k</td>
+                <td class="num">91.9% / 59.4k</td>
+              </tr>
+              <tr>
+                <td>Consilience</td>
+                <td class="num">55.6% / 355.6k</td>
+                <td class="num">74.7% / 202.7k</td>
+                <td class="num">88.7% / 205.6k</td>
+                <td class="num">94.1% / 471.3k</td>
+              </tr>
+              <tr>
+                <td><strong>Back-channel (제안)</strong></td>
+                <td class="num"><strong>73.9% / 28.5k</strong></td>
+                <td class="num"><strong>93.8% / 22.7k</strong></td>
+                <td class="num"><strong>96.8% / 28.6k</strong></td>
+                <td class="num"><strong>96.6% / 51.9k</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          네 개 모델 모두에서 제안 기법이 최고 정확도를 기록했고, 기본 토론 대비 토큰 사용량까지 낮췄습니다. Consilience처럼 수십만 토큰을 쓰는 무거운 합의 기법과 비교하면 비용 효율 격차가 특히 두드러집니다. 오케스트레이터-워커 KV 릴레이 비교군과 웹 문서 기반 평가에서도 일관된 우위를 보였습니다.
+        </p>
+      </section>
+
+      <section aria-label="핵심 장점 및 한계점">
+        <h2>핵심 장점 및 한계점</h2>
+        <div class="eval-grid">
+          <div class="eval-card eval-card--pros">
+            <h3>핵심 장점 (3줄)</h3>
+            <ul>
+            <li>학습 제로·초경량 프로토콜: 모델 수정 없이 8바이트 해시 교환만으로 텍스트와 잠재 KV 릴레이 양쪽에 즉시 결합돼.</li>
+            <li>정확도·비용 동시 압도: HiddenBench 4개 모델 모두 최고 정확도를 달성하면서 토큰 비용은 Default보다 적어.</li>
+            <li>강건한 스케일링 안정성: 에이전트가 17명까지 늘어도 Echo를 차단해 정확도가 91% 이상으로 일정하게 유지돼.</li>
+            </ul>
+          </div>
+          <div class="eval-card eval-card--limits">
+            <h3>한계 및 주의점 (3줄)</h3>
+            <ul>
+            <li>표현 변형 시 해시 불일치: 문구가 패러프레이즈되면 해시가 달라져 45단어 보유 목록 방식으로 우회해야 해.</li>
+            <li>단위 분해 및 정직성 가정: 정보를 개별 단위로 쪼갤 수 있고 모든 에이전트가 정직하게 보고한다는 전제에 의존해.</li>
+            <li>평가 범위 제약: 영어 기반 의사결정 및 인위적 Hidden-Profile 태스크 위주라 비정형 협업 검증이 더 필요해.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Google AdSense 슬롯 (승인 후 .ad-slot 에 is-active 클래스 추가 및 아래 주석 해제) -->
+      <aside class="ad-slot" aria-label="광고" data-ad-slot="post-bottom">
+        <!--
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="0000000000"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+      </aside>
+
+      <p style="margin-top: 2rem;">
+        <a href="../index.html">&larr; AI 논문 목록으로 돌아가기</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 SentryRadar &middot; 1차 출처 기반 아카이브</span>
+      <div class="footer-links">
+        <a href="https://sentryradar.github.io/">홈</a>
+        <a href="https://sentryradar.github.io/macro/">거시경제</a>
+        <a href="https://sentryradar.github.io/about.html">운영 원칙</a>
+        <a href="https://sentryradar.github.io/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/theme.js"></script>
+</body>
+</html>
