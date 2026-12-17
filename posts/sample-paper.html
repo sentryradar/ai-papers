@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Template] arXiv Paper Deep-Dive — SentryRadar AI Papers</title>
+  <meta name="description" content="Sample template for publishing structured arXiv AI paper deep-dives with KaTeX math rendering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <!-- KaTeX auto-render for math expressions ($...$ and $$...$$) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("sentryradar-theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://sentryradar.github.io/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>SentryRadar</span>
+      </a>
+      <div class="nav-group">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="https://sentryradar.github.io/">Home</a></li>
+            <li><a href="../index.html" aria-current="page">AI Papers</a></li>
+            <li><a href="https://sentryradar.github.io/macro/">Macro</a></li>
+            <li><a href="https://sentryradar.github.io/about.html">About</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">DARK</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="container container--article">
+      <div class="breadcrumb">
+        <a href="https://sentryradar.github.io/">SentryRadar</a> /
+        <a href="../index.html">AI Papers</a> /
+        <span>Sample Template</span>
+      </div>
+
+      <div>
+        <span class="badge badge--ai">LLM</span>
+        <span class="badge badge--sample">TEMPLATE</span>
+      </div>
+
+      <h1>[Paper Title Placeholder: Replace with Exact Title]</h1>
+
+      <div class="article-meta">
+        <span><strong>arXiv ID:</strong> <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv:XXXX.XXXXX</a></span>
+        <span><strong>Authors:</strong> [Author List]</span>
+        <span><strong>Published:</strong> [YYYY-MM-DD]</span>
+        <span><strong>Reviewed:</strong> 2026-12-17</span>
+      </div>
+
+      <!-- Optional PDF download button slot: replace href with your hosted PDF or arXiv PDF URL -->
+      <p>
+        <a class="btn" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">Original arXiv PDF &nearr;</a>
+        <!-- Optional local/Drive report button:
+        <a class="btn" href="../pdfs/sample-paper-note.pdf">Download Brief (PDF)</a>
+        -->
+      </p>
+
+      <div class="callout">
+        <p><strong>TL;DR:</strong> [2-sentence summary stating the core problem, proposed method, and main verified empirical takeaway from the paper.]</p>
+      </div>
+
+      <h2>1. Core Problem &amp; Mechanism</h2>
+      <p>
+        Explain what bottleneck existing baselines hit and how the proposed method addresses it. Inline math renders automatically with single dollar signs, e.g., scaling query-key dot products by $1/\sqrt{d_k}$ stabilizes softmax gradients.
+      </p>
+      <div class="math-block">
+        $$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V$$
+      </div>
+      <p>
+        Replace the example equation above with the governing objective, loss function, or architectural formulation reported in the paper.
+      </p>
+
+      <h2>2. Benchmark Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model / Method</th>
+              <th>Benchmark</th>
+              <th class="num">Metric</th>
+              <th class="num">Baseline</th>
+              <th class="num">Delta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>[Baseline Method]</td>
+              <td>[Dataset / Task A]</td>
+              <td class="num">[Score]</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td>[Proposed Method]</td>
+              <td>[Dataset / Task A]</td>
+              <td class="num">[Score]</td>
+              <td class="num">[Base Score]</td>
+              <td class="num">[+/- X.X]</td>
+            </tr>
+            <tr>
+              <td>[Proposed Method]</td>
+              <td>[Dataset / Task B]</td>
+              <td class="num">[Score]</td>
+              <td class="num">[Base Score]</td>
+              <td class="num">[+/- X.X]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Practical Takeaways</h2>
+      <p>
+        [Note compute cost, reproducibility details (open weights/code availability), deployment constraints, or which real-world workloads benefit most.]
+      </p>
+
+      <section class="eval-grid" aria-label="Strengths and limitations">
+        <div class="eval-card eval-card--pros">
+          <h3>Pros</h3>
+          <ul>
+            <li>[Strength 1: e.g., Clear theoretical or architectural simplification.]</li>
+            <li>[Strength 2: e.g., Strong gain under matched compute or parameter budget.]</li>
+            <li>[Strength 3: e.g., Transparent ablations and public code/evaluation harness.]</li>
+          </ul>
+        </div>
+        <div class="eval-card eval-card--limits">
+          <h3>Limitations</h3>
+          <ul>
+            <li>[Limitation 1: e.g., Tested only on narrow benchmarks or small scale.]</li>
+            <li>[Limitation 2: e.g., Sensitivity to hyperparameters or unmeasured latency.]</li>
+            <li>[Limitation 3: e.g., Missing statistical variance or real-world failure cases.]</li>
+          </ul>
+        </div>
+      </section>
+
+      <p style="margin-top: 2rem;">
+        <a href="../index.html">&larr; Back to AI Papers Archive</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 SentryRadar &middot; AI Papers Archive</span>
+      <div class="footer-links">
+        <a href="https://sentryradar.github.io/">Hub</a>
+        <a href="https://sentryradar.github.io/macro/">Macro</a>
+        <a href="https://sentryradar.github.io/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/theme.js"></script>
+</body>
+</html>
